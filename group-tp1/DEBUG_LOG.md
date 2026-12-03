@@ -26,13 +26,13 @@
 - **The fix:** No new commit was needed. I pushed the existing commits.
 - **Did it work?** Yes. My branch was pushed to my fork.
 
-#### 4. Git: Merge conflict
+#### 4. Git: Modify/delete merge conflict
 
-- **What happened:** Git showed a merge conflict when I tried to merge two branches.
-- **My guess:** Both branches had changed the same part of a file.
-- **How I checked:** I ran `git status` and opened the file with the conflict.
-- **The fix:** I edited the file, resolved the conflict, and committed the result.
-- **Did it work?** Yes. The merge conflict was resolved.
+- **What happened:** `git push` was rejected with `(fetch first)`. After I committed my changes and ran `git pull`, Git showed `CONFLICT (modify/delete)`.
+- **My guess:** The file was deleted on GitHub while I had changed it on my computer.
+- **How I checked:** I ran `git fetch fork` and `git log --oneline HEAD..fork/user-debug-log`. It showed `Delete group-tp1/DEBUG_LOG.md`.
+- **The fix:** I kept my file with `git add group-tp1/DEBUG_LOG.md`, committed, and ran `git push`.
+- **Did it work?** Yes. The push succeeded and the file is in my pull request.
 
 #### 5. Python: SyntaxError
 
