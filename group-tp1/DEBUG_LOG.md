@@ -1,30 +1,30 @@
-## Sargis
+## Sargis Aghajanyan
 
 ### From Session 5
 
 #### 1. Git: Not a git repository
 
-- **What happened:** I ran `git status`, but Git showed `fatal: not a git repository`.
+- **What happened:** I ran `git status`, but Git showed `fatal: not a git repository (or any of the parent directories): .git`.
 - **My guess:** I was in the wrong directory.
-- **How I checked:** I ran `pwd` and `ls` to check my current location.
-- **The fix:** I used `cd` to enter the correct repository folder.
+- **How I checked:** I looked at the path in Git Bash. I was in `UFAR_Debug_Task`, outside the repository folder.
+- **The fix:** I ran `cd ~/Documents/UFAR_Debug_Task/devenir-etudiant`.
 - **Did it work?** Yes. `git status` worked again.
 
 #### 2. Git: Changes not staged for commit
 
-- **What happened:** I tried to commit my changes, but Git did not include my modified file.
-- **My guess:** I had forgotten to stage the changes.
+- **What happened:** `git status` showed `Changes not staged for commit` for `group-tp1/DEBUG_LOG.md`.
+- **My guess:** I had changed the file but had not staged it.
 - **How I checked:** I ran `git status`.
-- **The fix:** I ran `git add filename`.
-- **Did it work?** Yes. The file was staged successfully.
+- **The fix:** I ran `git add group-tp1/DEBUG_LOG.md` and then `git commit`.
+- **Did it work?** Yes. The change was committed.
 
 #### 3. Git: Nothing to commit
 
-- **What happened:** Git showed `nothing to commit, working tree clean`.
-- **My guess:** There were no new changes to save.
-- **How I checked:** I ran `git status`.
-- **The fix:** I made a change to a file, saved it, and staged it using `git add`.
-- **Did it work?** Yes. Git detected the new changes.
+- **What happened:** I ran `git commit`, but Git showed `nothing to commit, working tree clean`.
+- **My guess:** There were no new changes since my last commit.
+- **How I checked:** I ran `git status` and `cat group-tp1/DEBUG_LOG.md`.
+- **The fix:** No new commit was needed. I pushed the existing commits.
+- **Did it work?** Yes. My branch was pushed to my fork.
 
 #### 4. Git: Merge conflict
 
